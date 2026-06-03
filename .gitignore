@@ -1,0 +1,14 @@
+# Node
+node_modules/
+dist/
+.angular/
+
+# Maven
+backend/target/
+
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db

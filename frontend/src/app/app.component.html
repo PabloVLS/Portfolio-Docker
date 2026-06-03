@@ -1,0 +1,447 @@
+<main class="relative min-h-screen overflow-x-clip text-mist">
+  <div class="space-stage" aria-hidden="true">
+    <span class="space-nebula"></span>
+    <span class="space-layer layer-a"></span>
+    <span class="space-layer layer-b"></span>
+    <span class="space-layer layer-c"></span>
+  </div>
+
+  <div class="relative z-10">
+
+    <!-- ── HERO ──────────────────────────────────────────────────────────── -->
+    <section id="home" class="mx-auto flex min-h-[88vh] w-full max-w-6xl flex-col items-center justify-center px-4 text-center sm:min-h-screen sm:px-6">
+      <span class="inline-flex rounded-full border border-white/15 bg-white/[0.04] px-4 py-1 text-xs uppercase tracking-[0.28em] text-ash/90 animate-fade-up">
+        Portfólio Digital
+      </span>
+
+      <h1 class="mt-6 text-balance text-4xl font-extrabold tracking-[0.11em] text-white sm:text-6xl sm:tracking-[0.16em] lg:text-7xl animate-fade-up [animation-delay:120ms]">
+        {{ fullName }}
+      </h1>
+
+      <p class="mt-5 max-w-2xl text-pretty text-base text-ash sm:text-lg animate-fade-up [animation-delay:220ms]">
+        {{ subtitle }}
+      </p>
+
+      <div class="mt-10 flex w-full flex-wrap items-center justify-center gap-3 animate-fade-up [animation-delay:320ms] sm:w-auto sm:gap-4">
+        <button type="button"
+          class="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white transition duration-300 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/[0.14] sm:w-auto"
+          (click)="scrollToSection('projects')">
+          Ver Projetos
+          <lucide-angular [img]="icons.arrowRight" [size]="16" class="transition-transform duration-300 group-hover:translate-x-1"></lucide-angular>
+        </button>
+        <button type="button"
+          class="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.10] sm:w-auto"
+          (click)="scrollToSection('crud')">
+          Gerenciar Dados
+          <lucide-angular [img]="icons.db" [size]="16" class="transition-transform duration-300 group-hover:translate-x-1"></lucide-angular>
+        </button>
+        <a href="mailto:viniciuspablo801@gmail.com"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm uppercase tracking-[0.16em] text-ash transition duration-300 hover:border-white/30 hover:text-white sm:w-auto">
+          Contato
+          <lucide-angular [img]="icons.mail" [size]="16"></lucide-angular>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── FOCUS ─────────────────────────────────────────────────────────── -->
+    <section id="focus" class="mx-auto w-full max-w-6xl px-4 pb-20 pt-2 sm:px-6">
+      <div class="mb-10 max-w-3xl">
+        <span class="text-xs uppercase tracking-[0.28em] text-ash">Áreas de foco</span>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Engenharia Full-Stack com base sólida em infraestrutura e redes.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="focus-card">
+          <p class="focus-title">Aplicações escaláveis</p>
+          <p class="focus-text">Arquitetura de sistemas com Angular e Java, focada em desempenho e manutenção a longo prazo.</p>
+        </article>
+        <article class="focus-card">
+          <p class="focus-title">Infraestrutura moderna</p>
+          <p class="focus-text">Deploys baseados em containers com Docker e roteamento Nginx para entregas consistentes em produção.</p>
+        </article>
+        <article class="focus-card">
+          <p class="focus-title">Observabilidade e redes</p>
+          <p class="focus-text">Monitoramento de serviços, análise de latência e diagnósticos orientados à disponibilidade.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── STATS ─────────────────────────────────────────────────────────── -->
+    <section id="stats" class="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Resumo de impacto</h2>
+          <p class="mt-2 text-sm text-ash">Com dados reais dos seus repositórios.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-white/90">
+          <lucide-angular [img]="icons.code" [size]="14"></lucide-angular>
+          Projetos reais, resultados mensuráveis
+        </span>
+      </div>
+      <div class="stats-grid">
+        <article *ngFor="let stat of highlights; trackBy: trackByStat" class="stat-card">
+          <div class="mb-6 inline-flex rounded-2xl border border-white/20 bg-white/[0.06] p-3">
+            <lucide-angular [img]="icons[stat.icon]" [size]="18" class="text-white"></lucide-angular>
+          </div>
+          <p class="text-xs uppercase tracking-[0.22em] text-ash">{{ stat.label }}</p>
+          <p class="mt-3 text-4xl font-extrabold tracking-tight text-white">{{ stat.value }}</p>
+          <p class="mt-3 text-sm leading-relaxed text-ash">{{ stat.detail }}</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── PORTFOLIO PROJECTS ─────────────────────────────────────────────── -->
+    <section id="projects" class="relative left-1/2 w-screen -translate-x-1/2 pb-24">
+      <div class="mx-auto mb-8 flex w-full max-w-6xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6">
+        <div class="space-y-2">
+          <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Projetos em destaque</h2>
+          <p class="text-xs uppercase tracking-[0.2em] text-ash">Com informações reais dos seus repositórios</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" class="dock-item" aria-label="Projeto anterior" [disabled]="!hasMultipleProjects()" (click)="previousProject()">
+            <lucide-angular [img]="icons.left" [size]="18"></lucide-angular>
+          </button>
+          <button type="button" class="dock-item" aria-label="Próximo projeto" [disabled]="!hasMultipleProjects()" (click)="nextProject()">
+            <lucide-angular [img]="icons.right" [size]="18"></lucide-angular>
+          </button>
+        </div>
+      </div>
+
+      <div class="mx-auto mb-8 flex w-full max-w-6xl flex-wrap items-center gap-2.5 px-4 sm:gap-3 sm:px-6">
+        <span class="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-ash">
+          <lucide-angular [img]="icons.filter" [size]="13"></lucide-angular>
+          Filtrar por tecnologia
+        </span>
+        <button type="button" class="filter-chip" [class.filter-chip-active]="isFilterActive(null)" (click)="setProjectFilter(null)">
+          Todos
+        </button>
+        <button *ngFor="let filter of projectFilters(); trackBy: trackByString" type="button" class="filter-chip"
+          [class.filter-chip-active]="isFilterActive(filter)" (click)="setProjectFilter(filter)">
+          {{ filter }}
+        </button>
+        <button *ngIf="selectedTech()" type="button" class="filter-reset" (click)="setProjectFilter(null)">
+          <lucide-angular [img]="icons.clear" [size]="12"></lucide-angular>
+          Limpar filtro
+        </button>
+      </div>
+
+      <div class="carousel-shell">
+        <div class="carousel-lane">
+          <div *ngFor="let project of visibleProjects(); let i = index; trackBy: trackByProject"
+            class="carousel-item" [ngClass]="getProjectVisualClass(i)" (click)="setActiveProject(i)">
+            <app-project-card [project]="project" [active]="isActiveProject(i)"></app-project-card>
+          </div>
+          <article *ngIf="visibleProjects().length === 0" class="project-empty">
+            <p class="text-sm uppercase tracking-[0.22em] text-ash">Nenhum projeto encontrado para este filtro</p>
+            <button type="button" class="mt-5 filter-reset" (click)="setProjectFilter(null)">
+              <lucide-angular [img]="icons.clear" [size]="12"></lucide-angular>
+              Mostrar todos os projetos
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center justify-center gap-4">
+        <div class="flex items-center justify-center gap-2">
+          <button *ngFor="let project of visibleProjects(); let i = index; trackBy: trackByProject"
+            type="button" class="carousel-indicator"
+            [class.w-7]="isActiveProject(i)" [class.w-2.5]="!isActiveProject(i)"
+            [class.carousel-indicator-active]="isActiveProject(i)"
+            [attr.aria-label]="'Ir para o projeto ' + project.name"
+            (click)="setActiveProject(i)">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── LAB ───────────────────────────────────────────────────────────── -->
+    <section id="lab" class="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h3 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Laboratório e experimentos</h3>
+          <p class="mt-2 text-sm text-ash">Pesquisa, desenvolvimento ativo e playgrounds técnicos.</p>
+        </div>
+        <span class="lab-status-pill">
+          <lucide-angular [img]="icons.cpu" [size]="14"></lucide-angular>
+          Roteiro real
+        </span>
+      </div>
+      <div class="lab-grid">
+        <article *ngFor="let item of labTracks; trackBy: trackByLab" class="lab-card">
+          <div class="lab-topline">
+            <p class="lab-title">{{ item.title }}</p>
+            <span class="lab-badge"
+              [class.lab-badge-research]="item.status === 'Research'"
+              [class.lab-badge-building]="item.status === 'Building'"
+              [class.lab-badge-playground]="item.status === 'Playground'">
+              {{ item.status === 'Research' ? 'Pesquisa' : item.status === 'Building' ? 'Em construção' : 'Playground' }}
+            </span>
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-ash">{{ item.summary }}</p>
+          <ul class="mt-5 space-y-2">
+            <li *ngFor="let point of item.items; trackBy: trackByString" class="lab-point">{{ point }}</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── EXPERIENCE ─────────────────────────────────────────────────────── -->
+    <section id="experience" class="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
+      <div class="mb-8">
+        <h3 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Linha do tempo de experiência</h3>
+        <p class="mt-2 text-sm text-ash">Resumo de projetos e atuação profissional recente.</p>
+      </div>
+      <div class="experience-grid">
+        <article *ngFor="let item of experienceTimeline; trackBy: trackByExperience" class="experience-card">
+          <div class="experience-header">
+            <span class="experience-badge">{{ item.type }}</span>
+            <span class="experience-period">{{ item.period }}</span>
+          </div>
+          <h4 class="mt-3 text-2xl font-bold tracking-tight text-white">{{ item.title }}</h4>
+          <p class="mt-1 text-sm uppercase tracking-[0.16em] text-ash">{{ item.role }}</p>
+          <p class="mt-4 text-sm leading-relaxed text-ash">{{ item.summary }}</p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            <li *ngFor="let point of item.highlights" class="experience-tag">{{ point }}</li>
+          </ul>
+          <div *ngIf="item.title === 'Pluri'" class="mt-4">
+            <a href="https://pluri.iftm.edu.br/login" target="_blank" rel="noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.03] px-3.5 py-2 text-xs uppercase tracking-[0.12em] text-white/85 transition duration-300 hover:border-white/40 hover:bg-white/[0.10]">
+              Demo
+              <lucide-angular [img]="icons.arrowRight" [size]="12"></lucide-angular>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── CRUD ──────────────────────────────────────────────────────────── -->
+    <section id="crud" class="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
+      <div class="mb-8">
+        <span class="text-xs uppercase tracking-[0.28em] text-ash">Gerenciamento de Dados</span>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Gestão de Desenvolvedores &amp; Projetos
+        </h2>
+        <p class="mt-2 text-sm text-ash">
+          Operações CRUD completas — Spring Boot API · PostgreSQL · Angular · Nginx
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+
+        <!-- Developers -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col">
+          <h3 class="mb-5 text-lg font-bold tracking-tight text-white">Desenvolvedores</h3>
+
+          <form (ngSubmit)="submitDeveloper()" class="space-y-3 mb-6">
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.22em] text-ash mb-1.5">Nome</label>
+              <input type="text" [(ngModel)]="developerForm.nome" name="devNome" required
+                class="w-full rounded-xl border border-white/20 bg-white/[0.05] px-4 py-2.5 text-sm text-white placeholder-ash/50 focus:border-white/40 focus:outline-none focus:bg-white/[0.08] transition duration-200" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.22em] text-ash mb-1.5">Habilidades</label>
+              <textarea [(ngModel)]="developerForm.habilidades" name="devHabilidades" required rows="2"
+                class="w-full rounded-xl border border-white/20 bg-white/[0.05] px-4 py-2.5 text-sm text-white placeholder-ash/50 focus:border-white/40 focus:outline-none focus:bg-white/[0.08] transition duration-200 resize-none"></textarea>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="submit"
+                class="flex-1 rounded-xl border border-white/30 bg-white/[0.09] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition duration-200 hover:bg-white/[0.16] hover:border-white/50">
+                {{ editingDeveloperId !== null ? 'Atualizar' : 'Adicionar' }}
+              </button>
+              <button type="button" (click)="resetDeveloperForm()"
+                class="rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-ash transition duration-200 hover:bg-white/[0.08]">
+                Limpar
+              </button>
+            </div>
+          </form>
+
+          <div class="space-y-2 flex-1 overflow-y-auto max-h-72">
+            <p *ngIf="developers.length === 0" class="text-center py-6 text-xs text-ash">
+              Nenhum desenvolvedor cadastrado.
+            </p>
+            <div *ngFor="let dev of developers; trackBy: trackById"
+              class="rounded-2xl border border-white/12 bg-white/[0.04] p-4 transition hover:border-white/25">
+              <p class="text-sm font-semibold text-white">{{ dev.nome }}</p>
+              <p class="mt-1 text-xs leading-relaxed text-ash">{{ dev.habilidades }}</p>
+              <div class="mt-3 flex gap-2">
+                <button (click)="editDeveloper(dev)"
+                  class="rounded-lg border border-white/20 bg-white/[0.06] px-3 py-1.5 text-xs text-white/90 transition hover:bg-white/[0.12] hover:border-white/35">
+                  Editar
+                </button>
+                <button (click)="deleteDeveloper(dev)"
+                  class="rounded-lg border border-red-500/35 bg-red-500/[0.08] px-3 py-1.5 text-xs text-red-400 transition hover:bg-red-500/[0.18]">
+                  Excluir
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col">
+          <h3 class="mb-5 text-lg font-bold tracking-tight text-white">Projetos</h3>
+
+          <form (ngSubmit)="submitProject()" class="space-y-3 mb-6">
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.22em] text-ash mb-1.5">Nome do Projeto</label>
+              <input type="text" [(ngModel)]="projectForm.nome" name="projNome" required
+                class="w-full rounded-xl border border-white/20 bg-white/[0.05] px-4 py-2.5 text-sm text-white placeholder-ash/50 focus:border-white/40 focus:outline-none focus:bg-white/[0.08] transition duration-200" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.22em] text-ash mb-1.5">Descrição</label>
+              <textarea [(ngModel)]="projectForm.descricao" name="projDescricao" rows="2"
+                class="w-full rounded-xl border border-white/20 bg-white/[0.05] px-4 py-2.5 text-sm text-white placeholder-ash/50 focus:border-white/40 focus:outline-none focus:bg-white/[0.08] transition duration-200 resize-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.22em] text-ash mb-1.5">Desenvolvedor Responsável</label>
+              <select [(ngModel)]="projectForm.developerId" name="projDevId" required
+                class="w-full rounded-xl border border-white/20 bg-[#050505] px-4 py-2.5 text-sm text-white focus:border-white/40 focus:outline-none transition duration-200">
+                <option [ngValue]="0" disabled>Selecione um desenvolvedor</option>
+                <option *ngFor="let dev of developers" [ngValue]="dev.id" class="bg-[#050505]">{{ dev.nome }}</option>
+              </select>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="submit"
+                class="flex-1 rounded-xl border border-white/30 bg-white/[0.09] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition duration-200 hover:bg-white/[0.16] hover:border-white/50">
+                {{ editingProjectId !== null ? 'Atualizar' : 'Adicionar' }}
+              </button>
+              <button type="button" (click)="resetProjectForm()"
+                class="rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-ash transition duration-200 hover:bg-white/[0.08]">
+                Limpar
+              </button>
+            </div>
+          </form>
+
+          <div class="space-y-2 flex-1 overflow-y-auto max-h-72">
+            <p *ngIf="crudProjects.length === 0" class="text-center py-6 text-xs text-ash">
+              Nenhum projeto cadastrado.
+            </p>
+            <div *ngFor="let project of crudProjects; trackBy: trackById"
+              class="rounded-2xl border border-white/12 bg-white/[0.04] p-4 transition hover:border-white/25">
+              <p class="text-sm font-semibold text-white">{{ project.nome }}</p>
+              <p class="mt-1.5 text-xs leading-relaxed text-ash">
+                <span class="mr-2 inline-flex rounded-full border border-white/20 bg-white/[0.08] px-2.5 py-0.5 text-[10px] text-white/90">
+                  {{ project.developerNome }}
+                </span>
+                {{ project.descricao || 'Sem descrição' }}
+              </p>
+              <div class="mt-3 flex gap-2">
+                <button (click)="editProject(project)"
+                  class="rounded-lg border border-white/20 bg-white/[0.06] px-3 py-1.5 text-xs text-white/90 transition hover:bg-white/[0.12] hover:border-white/35">
+                  Editar
+                </button>
+                <button (click)="deleteProject(project)"
+                  class="rounded-lg border border-red-500/35 bg-red-500/[0.08] px-3 py-1.5 text-xs text-red-400 transition hover:bg-red-500/[0.18]">
+                  Excluir
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Architecture info -->
+      <div class="mt-6 glass-card rounded-2xl p-5 flex flex-wrap gap-6 items-center">
+        <div class="flex items-center gap-3">
+          <div class="rounded-xl border border-white/20 bg-white/[0.06] p-2">
+            <lucide-angular [img]="icons.db" [size]="16" class="text-white"></lucide-angular>
+          </div>
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-ash">Banco de Dados</p>
+            <p class="text-xs font-semibold text-white">PostgreSQL 16</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="rounded-xl border border-white/20 bg-white/[0.06] p-2">
+            <lucide-angular [img]="icons.infra" [size]="16" class="text-white"></lucide-angular>
+          </div>
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-ash">API</p>
+            <p class="text-xs font-semibold text-white">Spring Boot 3 · Java 17</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="rounded-xl border border-white/20 bg-white/[0.06] p-2">
+            <lucide-angular [img]="icons.code" [size]="16" class="text-white"></lucide-angular>
+          </div>
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-ash">Frontend</p>
+            <p class="text-xs font-semibold text-white">Angular 17 · Tailwind CSS</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="rounded-xl border border-white/20 bg-white/[0.06] p-2">
+            <lucide-angular [img]="icons.build" [size]="16" class="text-white"></lucide-angular>
+          </div>
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-ash">Servidor Web</p>
+            <p class="text-xs font-semibold text-white">Nginx · Docker Compose</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SKILLS MARQUEE ─────────────────────────────────────────────────── -->
+    <section class="mx-auto w-full max-w-6xl px-4 pb-40 sm:px-6">
+      <h3 class="mb-5 text-xs uppercase tracking-[0.24em] text-ash">Habilidades</h3>
+      <div class="glass-card overflow-hidden rounded-full py-4">
+        <div class="marquee-track animate-marquee whitespace-nowrap">
+          <span *ngFor="let tech of marqueeLoop; trackBy: trackByString"
+            class="mx-4 inline-flex items-center text-sm font-medium uppercase tracking-[0.16em] text-white/90">
+            {{ tech }}
+            <span class="ml-4 h-1 w-1 rounded-full bg-white/40"></span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ── DOCK ──────────────────────────────────────────────────────────────── -->
+  <nav class="fixed bottom-3 left-1/2 z-50 w-[min(98%,1040px)] -translate-x-1/2 px-1.5 sm:bottom-4 sm:w-[min(96%,1040px)] sm:px-2">
+    <div class="dock-panel rounded-2xl border border-white/10 px-3 py-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" class="dock-item" aria-label="Início" (click)="scrollToSection('home')">
+            <lucide-angular [img]="icons.home" [size]="18"></lucide-angular>
+          </button>
+          <button type="button" class="dock-item" aria-label="Foco" (click)="scrollToSection('focus')">
+            <lucide-angular [img]="icons.user" [size]="18"></lucide-angular>
+          </button>
+          <button type="button" class="dock-item" aria-label="Experiencia" (click)="scrollToSection('experience')">
+            <lucide-angular [img]="icons.experience" [size]="18"></lucide-angular>
+          </button>
+          <button type="button" class="dock-item" aria-label="Metricas" (click)="scrollToSection('stats')">
+            <lucide-angular [img]="icons.trend" [size]="18"></lucide-angular>
+          </button>
+          <button type="button" class="dock-item" aria-label="Lab" (click)="scrollToSection('lab')">
+            <lucide-angular [img]="icons.cpu" [size]="18"></lucide-angular>
+          </button>
+          <button type="button" class="dock-item" aria-label="Projetos" (click)="scrollToSection('projects')">
+            <lucide-angular [img]="icons.projects" [size]="18"></lucide-angular>
+          </button>
+          <button type="button" class="dock-item" aria-label="CRUD" (click)="scrollToSection('crud')">
+            <lucide-angular [img]="icons.db" [size]="18"></lucide-angular>
+          </button>
+        </div>
+
+        <div class="social-row ml-auto">
+          <a *ngFor="let link of socialLinks; trackBy: trackBySocial"
+            [href]="link.href"
+            [attr.target]="link.href.startsWith('mailto:') ? null : '_blank'"
+            [attr.rel]="link.href.startsWith('mailto:') ? null : 'noreferrer'"
+            class="social-pill" [attr.aria-label]="link.label">
+            <lucide-angular [img]="link.icon" [size]="15"></lucide-angular>
+            <span class="hidden sm:inline">{{ link.label }}</span>
+          </a>
+        </div>
+
+        <div class="clock-pill">
+          <lucide-angular [img]="icons.clock" [size]="14"></lucide-angular>
+          {{ currentTime() }}
+          <span class="text-ash">{{ currentDate() }}</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</main>
